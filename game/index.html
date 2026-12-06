@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAMPU MERCUSUAR — Point and Click</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #101623; height: 100%; }
+  body { display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+  #wrap { position: relative; width: 1280px; max-width: 100vw; }
+  canvas { display: block; width: 100%; height: auto; background: #1b2436;
+    box-shadow: 0 0 60px rgba(0,0,0,.6); cursor: default; }
+  #hint { position: absolute; left: 0; right: 0; bottom: -26px; text-align: center;
+    color: #8fa3c0; font: 13px/1.4 system-ui, sans-serif; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="720"></canvas>
+  <div id="hint">Klik untuk menjelajah &mdash; klik objek di tas lalu klik tempat untuk menggunakannya. M untuk suara.</div>
+</div>
+<script src="js/scene.js"></script>
+<script src="js/character.js"></script>
+<script src="js/hotspots.js"></script>
+<script src="js/inventory.js"></script>
+<script src="js/dialogue.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
