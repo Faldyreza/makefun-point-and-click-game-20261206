@@ -163,10 +163,13 @@
     if (!q) return;
     var S = G.state;
     if (q === 'cover') {
-      S.hasOil = true; S.hasKey = true;
-      window.LAMPU_INVENTORY.add('oil');
+      // Kaleng minyak BELUM diambil: ketiga hotspot berlabel tetap terlihat,
+      // sementara tas sudah berisi kunci + korek (2 objek).
+      S.hasKey = true; S.hasMatches = true; S.doorOpen = true; S.chestOpen = true;
+      S.chartRevealed = true;
       window.LAMPU_INVENTORY.add('key');
-      window.LAMPU_DIALOGUE.say('Pip', 'Kraa! Minyak sudah ada. Kunci peti? Coba lihat di balik peta laut di dinding!');
+      window.LAMPU_INVENTORY.add('matches');
+      window.LAMPU_DIALOGUE.say('Nara', 'Korek itu dari peti ayahku. Isi dulu lampu di atas sana dengan minyak.');
     } else if (q === 'dialogue') {
       S.hasOil = true;
       window.LAMPU_INVENTORY.add('oil');

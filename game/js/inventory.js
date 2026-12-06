@@ -5,9 +5,9 @@
   var SC = window.LAMPU_SCENE;
 
   var ITEMS = {
-    key: { name: 'Kunci Kuningan', desc: 'Kunci utama mercusuar' },
-    oil: { name: 'Kaleng Minyak', desc: 'Minyak lampu, masih penuh' },
-    matches: { name: 'Korek Api', desc: 'Korek dari peti ayah' },
+    key: { name: 'Kunci Kuningan', desc: 'Kunci utama' },
+    oil: { name: 'Kaleng Minyak', desc: 'Minyak lampu' },
+    matches: { name: 'Korek Api', desc: 'Dari peti ayah' },
   };
 
   var order = []; // urutan perolehan
@@ -65,15 +65,15 @@
     for (var i = 0; i < order.length; i++) {
       var id = order[i];
       var selected = S.selected === id;
-      var bx = sx + i * 78;
+      var bx = sx + i * 162;
       ctx.fillStyle = selected ? 'rgba(255,214,110,0.28)' : 'rgba(255,255,255,0.07)';
-      SC.rr(ctx, bx, y + 8, 66, 40, 8); ctx.fill();
+      SC.rr(ctx, bx, y + 8, 150, 40, 8); ctx.fill();
       ctx.strokeStyle = selected ? '#ffd66e' : '#6a5a48';
       ctx.lineWidth = selected ? 2.5 : 1.5;
-      SC.rr(ctx, bx, y + 8, 66, 40, 8); ctx.stroke();
-      drawItemIcon(ctx, id, bx + 20, y + 28, 1);
-      SC.text(ctx, ITEMS[id].name, bx + 38, y + 24, '12px system-ui', '#f2ead8', 'left');
-      SC.text(ctx, selected ? 'terpilih — klik tempat' : ITEMS[id].desc, bx + 38, y + 39, '10px system-ui', '#9a8a6a', 'left');
+      SC.rr(ctx, bx, y + 8, 150, 40, 8); ctx.stroke();
+      drawItemIcon(ctx, id, bx + 18, y + 28, 1);
+      SC.text(ctx, ITEMS[id].name, bx + 36, y + 24, 'bold 12px system-ui', '#f2ead8', 'left');
+      SC.text(ctx, selected ? 'terpilih — klik tempat' : ITEMS[id].desc, bx + 36, y + 39, '10px system-ui', '#9a8a6a', 'left');
     }
     if (order.length === 0) {
       SC.text(ctx, 'Kosong — klik kaleng minyak, peti, dan peta laut untuk mengumpulkan benda.',
@@ -112,8 +112,8 @@
       return true;
     }
     for (var i = 0; i < order.length; i++) {
-      var bx = 84 + i * 78;
-      if (mx >= bx && mx <= bx + 66) {
+      var bx = 84 + i * 162;
+      if (mx >= bx && mx <= bx + 150) {
         var id = order[i];
         G.state.selected = (G.state.selected === id) ? null : id;
         window.LAMPU_AUDIO.tick();
